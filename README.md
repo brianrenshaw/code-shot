@@ -101,11 +101,15 @@ Install XcodeGen and the GitHub CLI (`gh`) on the release Mac. Run `gh auth logi
 
    ```sh
    printf 'Enter the marketing version just packaged: ' && IFS= read -r version
-   git tag "v$version"
-   git push origin "v$version"
-   gh release create "v$version" "dist/$version/CodeShot.dmg" "dist/$version/appcast.xml" --verify-tag --draft \
-     --title "CodeShot $version" --notes-file /path/to/release-notes.md
-   gh release edit "v$version" --draft=false --latest
+   if printf '%s\n' "$version" | grep -Eq '^[0-9]+(\.[0-9]+)*$' && [ -f "dist/$version/CodeShot.dmg" ]; then
+     git tag "v$version" &&
+     git push origin "v$version" &&
+     gh release create "v$version" "dist/$version/CodeShot.dmg" "dist/$version/appcast.xml" --verify-tag --draft \
+       --title "CodeShot $version" --notes-file /path/to/release-notes.md &&
+     gh release edit "v$version" --draft=false --latest
+   else
+     echo "Enter a version such as 0.1.6 that matches a folder in dist." >&2
+   fi
    ```
 
 The website download follows the latest GitHub Release automatically. Previous versions remain available on the releases page.
