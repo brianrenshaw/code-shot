@@ -8,13 +8,13 @@ Capture an area, a window, or a scrolling pane on your Mac. Paste the screenshot
 
 CodeShot runs on Apple silicon and Intel Macs with macOS 14 or later. Open the disk image, drag CodeShot to Applications, and launch it.
 
-Starting with 0.1.5, choose **Check for Updates…** from CodeShot’s menu bar icon. Turn on **Automatically check for updates** in Settings to have CodeShot check in the background. When an update is available, choose **Update to CodeShot…** from the menu.
+Starting with 0.1.5, choose **Check for Updates…** from CodeShot’s menu bar icon. Turn on **Automatically check for updates** in Settings to have CodeShot check in the background. When a manual check finds an update, follow the prompts in the update window. When a background check finds an update, choose **Update to CodeShot [version]…** from the menu.
 
 If you have 0.1.4 or earlier, quit CodeShot and replace the app with the latest download once to get the built-in updater.
 
 ## Use CodeShot
 
-1. Open CodeShot. Its viewfinder icon appears in the menu bar. In **Settings**, choose a screenshot folder and enable **Screen Recording**. The default folder is `~/Pictures/CodeShot`.
+1. Open CodeShot. Its viewfinder icon appears in the menu bar. In **Settings**, choose a screenshot folder and enable **Screen Recording**. When macOS prompts you, choose **Quit & Reopen** before taking your first capture. The default folder is `~/Pictures/CodeShot`.
 2. Press **Hyper–4**, release it, then press a number. Hyper means **Control–Option–Shift–Command**. A Caps Lock key configured as Hyper works too.
 3. Drag an area, or click a highlighted window. The PNG saves to your chosen folder. Quick captures immediately copy the path, dimensions, and available source information as plain text.
 
@@ -29,7 +29,7 @@ If you have 0.1.4 or earlier, quit CodeShot and replace the app with the latest 
 
 In **Settings → Keyboard shortcuts**, click **Assign Everything the Same Shortcut** to use the current palette shortcut for all six actions. The palette opens immediately. Click the shortcut beside **Capture Palette** to record a different key combination for the whole group. **Use Individual Shortcuts** restores your previous bindings.
 
-Expand **Individual capture shortcuts** to change one action. Give several actions the same combination to get a numbered list of just those actions. A unique binding runs immediately. If you group two or more actions on the palette shortcut itself, that group takes precedence. **Capture Palette** in the menu bar always offers all six actions. Choose a numbered action directly, or use the arrow keys and Return. Press Escape to dismiss the chooser or cancel a selection.
+Expand **Individual capture shortcuts** to change one action. Give several actions the same combination to get a numbered list of just those actions. A shortcut assigned only to one capture action runs it immediately. If exactly one capture action shares the palette shortcut, that shortcut opens the full palette. If two or more capture actions share the palette shortcut, it opens a list of just those actions. **Capture Palette** in the menu bar always offers all six actions. Choose a numbered action directly, or use the arrow keys and Return. Press Escape to dismiss the chooser or cancel a selection.
 
 Each **with Note** action copies the file path first and places the cursor in **Capture Note**. Type your instructions and press **Command–Return** to copy the full prompt. **Command–C** with no selection also copies the prompt. Selecting text first copies only the selection. If a new capture replaces a note you were writing, use **Resume Draft** in the menu bar.
 
@@ -55,7 +55,7 @@ Take each screenshot and copy its note if you have one. A clipboard manager keep
 
 ## Scrolling captures
 
-Press **Control–Option–L** and select the scrollable content. Scroll down slowly inside the selection, or click **Auto-scroll** to move the pointer into the selection and scroll it automatically. **Pause** returns you to manual scrolling. Click **Finish** or press the scrolling shortcut again to save. **Cancel** discards the in-progress capture.
+Press **Control–Option–L** and select the scrollable content. Scroll down slowly inside the selection, or click **Auto-scroll** to move the pointer into the selection and scroll it automatically. **Pause** returns you to manual scrolling. Click **Finish** or press **Command–Return** to save. You can also press your assigned scrolling capture shortcut again. **Cancel** discards the in-progress capture.
 
 Keep consecutive views overlapping by more than half their height. If CodeShot loses the overlap, scroll back up slowly until the height indicator starts growing again. For best results, select a single vertical scrolling pane and leave out fixed sidebars, video, or large animated elements. At the bottom, auto-scroll pauses when movement stops. Captures stop growing at 24 megapixels or 30,000 pixels high.
 
@@ -67,7 +67,7 @@ Keep consecutive views overlapping by more than half their height. If CodeShot l
 
 ## Build
 
-Open `CodeShot.xcodeproj` in Xcode, choose the **CodeShot** scheme and **My Mac**, and run. The deployment target is macOS 14. For a local Release build:
+Open `CodeShot.xcodeproj` in Xcode 16 or later, choose the **CodeShot** scheme and **My Mac**, and run. The deployment target is macOS 14. For a local Release build:
 
 ```sh
 xcodebuild -project CodeShot.xcodeproj -scheme CodeShot -configuration Release \
@@ -87,6 +87,8 @@ The checked-in project builds directly. If changing targets or source groups, up
 
 ## Publish a release
 
+Install XcodeGen and the GitHub CLI (`gh`) on the release Mac. Run `gh auth login` with an account that has write access to `brianrenshaw/code-shot`.
+
 1. Increase the marketing version and build number in `project.yml`. Sparkle compares build numbers. Regenerate the project with `xcodegen generate`, run the tests, then commit and push to `main`.
 2. On the release Mac, use the Developer ID Application certificate, a configured notarytool profile, and the existing Sparkle private key in Keychain under the account `com.brianrenshaw.CodeShot`. Keep a secure backup of this key for future releases. The script signs and notarizes the universal app and DMG, generates the appcast, and verifies both Sparkle signatures.
 
@@ -98,7 +100,7 @@ The checked-in project builds directly. If changing targets or source groups, up
 3. Tag the tested commit. Attach both files to the same draft release before publishing it as latest. The app checks the latest release’s `appcast.xml`, which points to the DMG for that specific tag.
 
    ```sh
-   version=0.1.5
+   printf 'Enter the marketing version just packaged: ' && IFS= read -r version
    git tag "v$version"
    git push origin "v$version"
    gh release create "v$version" "dist/$version/CodeShot.dmg" "dist/$version/appcast.xml" --verify-tag --draft \
