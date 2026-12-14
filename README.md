@@ -31,7 +31,7 @@ In **Settings → Keyboard shortcuts**, click **Assign Everything the Same Short
 
 Expand **Individual capture shortcuts** to change one action. Give several actions the same combination to get a numbered list of just those actions. A shortcut assigned only to one capture action runs it immediately. If exactly one capture action shares the palette shortcut, that shortcut opens the full palette. If two or more capture actions share the palette shortcut, it opens a list of just those actions. **Capture Palette** in the menu bar always offers all six actions. Choose a numbered action directly, or use the arrow keys and Return. Press Escape to dismiss the chooser or cancel a selection.
 
-Each **with Note** action copies the file path first and places the cursor in **Capture Note**. Type your instructions and press **Command–Return** to copy the full prompt. **Command–C** with no selection also copies the prompt. Selecting text first copies only the selection. If a new capture replaces a note you were writing, use **Resume Draft** in the menu bar.
+Each **with Note** action copies the file path first and places the cursor in **Capture Note**. Type your instructions and press **Command–Return** to copy the full prompt. **Command–C** with no selection also copies the prompt. Selecting text first copies only the selection. If a new capture interrupts a nonempty note, use **Resume Draft** in the menu bar before quitting CodeShot. Drafts do not survive a restart.
 
 In Settings, choose whether to include app and window metadata and browser URLs. CodeShot identifies the window at the center of an area selection or the specific window you click. Supported browsers can supply the URL through macOS Accessibility.
 
@@ -55,7 +55,7 @@ Take each screenshot and copy its note if you have one. A clipboard manager keep
 
 ## Scrolling captures
 
-Press **Control–Option–L** and select the scrollable content. Scroll down slowly inside the selection, or click **Auto-scroll** to move the pointer into the selection and scroll it automatically. **Pause** returns you to manual scrolling. Click **Finish** or press **Command–Return** to save. You can also press your assigned scrolling capture shortcut again. **Cancel** discards the in-progress capture.
+For auto-scroll, enable **Accessibility** in CodeShot Settings before starting. Press **Control–Option–L** and select the scrollable content. Scroll down slowly inside the selection, or click **Auto-scroll** to move the pointer into the selection and scroll it automatically. **Pause** returns you to manual scrolling. Click **Finish** or press **Command–Return** to save. You can also press your assigned scrolling capture shortcut again. **Cancel** discards the in-progress capture.
 
 Keep consecutive views overlapping by more than half their height. If CodeShot loses the overlap, scroll back up slowly until the height indicator starts growing again. For best results, select a single vertical scrolling pane and leave out fixed sidebars, video, or large animated elements. At the bottom, auto-scroll pauses when movement stops. Captures stop growing at 24 megapixels or 30,000 pixels high.
 
