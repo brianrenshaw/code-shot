@@ -177,7 +177,7 @@ final class ScrollSession: ObservableObject {
     }
 
     private func canScrollAtSelection() -> Bool {
-        guard let target, CaptureWindow.visible().first(where: { $0.bounds.contains(region.quartzCenter) })?.id == target.id else {
+        guard let target, CaptureWindow.frontmost(at: region.quartzCenter)?.id == target.id else {
             playing = false
             status = "The selected window moved. Scroll manually or start again."
             return false

@@ -40,27 +40,49 @@ struct CaptureSource {
     }
 }
 
-struct CaptureWindow {
+struct CaptureWindow: Equatable {
     let id: CGWindowID
     let pid: pid_t
     let bounds: CGRect
     let title: String?
     let owner: String?
 
-    static func visible() -> [Self] {
+    private static func onScreenWindows() -> [[String: Any]] {
         let options: CGWindowListOption = [.optionOnScreenOnly, .excludeDesktopElements]
-        let windows = CGWindowListCopyWindowInfo(options, kCGNullWindowID) as? [[String: Any]] ?? []
-        return windows.compactMap { window in
-            guard window[kCGWindowLayer as String] as? Int == 0,
-                  (window[kCGWindowAlpha as String] as? Double ?? 1) > 0,
-                  let id = window[kCGWindowNumber as String] as? CGWindowID,
-                  let pid = window[kCGWindowOwnerPID as String] as? pid_t,
-                  pid != ProcessInfo.processInfo.processIdentifier,
-                  let dictionary = window[kCGWindowBounds as String] as? NSDictionary,
-                  let bounds = CGRect(dictionaryRepresentation: dictionary), !bounds.isEmpty else { return nil }
-            return Self(id: id, pid: pid, bounds: bounds, title: window[kCGWindowName as String] as? String,
-                        owner: window[kCGWindowOwnerName as String] as? String)
+        return CGWindowListCopyWindowInfo(options, kCGNullWindowID) as? [[String: Any]] ?? []
+    }
+
+    static func visible() -> [Self] {
+        onScreenWindows().compactMap { window in
+            guard (window[kCGWindowAlpha as String] as? Double ?? 1) > 0,
+                  let bounds = bounds(of: window), !bounds.isEmpty else { return nil }
+            return standardWindow(window, bounds: bounds)
         }
+    }
+
+    static func frontmost(at point: CGPoint, in windows: [[String: Any]] = onScreenWindows()) -> Self? {
+        // Quartz lists windows front to back. Never look through an unidentified window or panel.
+        for window in windows {
+            if window[kCGWindowOwnerPID as String] as? pid_t == ProcessInfo.processInfo.processIdentifier { continue }
+            if window[kCGWindowAlpha as String] as? Double == 0 { continue }
+            guard let bounds = bounds(of: window) else { return nil }
+            if bounds.contains(point) { return standardWindow(window, bounds: bounds) }
+        }
+        return nil
+    }
+
+    private static func bounds(of window: [String: Any]) -> CGRect? {
+        guard let dictionary = window[kCGWindowBounds as String] as? NSDictionary else { return nil }
+        return CGRect(dictionaryRepresentation: dictionary)
+    }
+
+    private static func standardWindow(_ window: [String: Any], bounds: CGRect) -> Self? {
+        guard window[kCGWindowLayer as String] as? Int == 0,
+              let id = window[kCGWindowNumber as String] as? CGWindowID, id != kCGNullWindowID,
+              let pid = window[kCGWindowOwnerPID as String] as? pid_t, pid > 0,
+              pid != ProcessInfo.processInfo.processIdentifier else { return nil }
+        return Self(id: id, pid: pid, bounds: bounds, title: window[kCGWindowName as String] as? String,
+                    owner: window[kCGWindowOwnerName as String] as? String)
     }
 
     func context(includeContext: Bool, includeURL: Bool) -> CaptureContext {
@@ -107,8 +129,7 @@ private enum BrowserURL {
         let window: AXUIElement?
         if candidates.count == 1 { window = candidates.first }
         else if let title {
-            let available = candidates.isEmpty ? windows : candidates
-            let titled = available.filter { attribute($0, kAXTitleAttribute) as? String == title }
+            let titled = candidates.filter { attribute($0, kAXTitleAttribute) as? String == title }
             window = titled.count == 1 ? titled.first : nil
         } else { window = nil }
         guard let window else { return nil }

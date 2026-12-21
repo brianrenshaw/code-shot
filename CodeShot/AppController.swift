@@ -221,15 +221,21 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWi
     }
 
     private func capture(_ region: CaptureRegion, action: CaptureAction, returnApp: NSRunningApplication?) async {
-        let includeContext = preferences.includeContext, includeURL = preferences.includeURL
+        let includeContext = preferences.includeContext
+        let includeURL = preferences.includeURL && (action.opensNote || preferences.quickWindowDetails)
         do {
-            let target = CaptureWindow.visible().first { window in
-                if let id = region.windowID { return window.id == id }
-                return window.bounds.contains(region.quartzCenter)
-            }
-            let context = target?.context(includeContext: includeContext, includeURL: includeURL) ?? CaptureContext()
             let source = try await CaptureSource.prepare(region)
+            let target: CaptureWindow?
+            if let id = region.windowID {
+                target = CaptureWindow.visible().first { $0.id == id }
+            } else {
+                target = CaptureWindow.frontmost(at: region.quartzCenter)
+            }
             let first = try await source.frame()
+            var context = CaptureContext()
+            if let target, region.windowID != nil || CaptureWindow.frontmost(at: region.quartzCenter) == target {
+                context = target.context(includeContext: includeContext, includeURL: includeURL)
+            }
             if action.kind == .scrolling {
                 let session = try ScrollSession(source: source, first: first, target: target, region: region) { [weak self] result in
                     guard let self else { return }
@@ -267,7 +273,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWi
                 } else {
                     notes.setAside()
                     noteWindow?.close()
-                    let prompt = capture.prompt(note: "")
+                    let prompt = capture.prompt(note: "", includeWindowDetails: preferences.quickWindowDetails)
                     while !copyText(prompt) {
                         let alert = NSAlert()
                         alert.messageText = "Couldn’t copy the capture"

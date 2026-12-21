@@ -49,6 +49,7 @@ targets:
       - CodeShot/Shortcuts.swift
       - CodeShot/CaptureModel.swift
       - CodeShot/CaptureNote.swift
+      - CodeShot/CaptureSource.swift
       - CodeShot/ScrollStitcher.swift
     settings:
       GENERATE_INFOPLIST_FILE: YES
