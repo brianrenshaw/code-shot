@@ -9,12 +9,14 @@ final class Preferences: ObservableObject {
     @Published var folder: URL { didSet { defaults.set(folder.path, forKey: "folder") } }
     @Published var includeContext: Bool { didSet { defaults.set(includeContext, forKey: "includeContext") } }
     @Published var includeURL: Bool { didSet { defaults.set(includeURL, forKey: "includeURL") } }
+    @Published var quickWindowDetails: Bool { didSet { defaults.set(quickWindowDetails, forKey: "quickWindowDetails") } }
 
     init() {
         defaults.register(defaults: ["includeContext": true, "includeURL": true])
         folder = defaults.string(forKey: "folder").map { URL(fileURLWithPath: $0, isDirectory: true) } ?? CaptureFiles.defaultFolder
         includeContext = defaults.bool(forKey: "includeContext")
         includeURL = defaults.bool(forKey: "includeURL")
+        quickWindowDetails = defaults.bool(forKey: "quickWindowDetails")
     }
 
     func chooseFolder() {
@@ -82,9 +84,13 @@ struct SettingsView: View {
                         .lineLimit(1).truncationMode(.middle).foregroundStyle(.secondary).help(prefs.folder.path)
                     Button("Choose…") { prefs.chooseFolder() }
                 }
-                Toggle("Include app and window title", isOn: $prefs.includeContext)
-                Toggle("Include browser URL when available", isOn: $prefs.includeURL)
+                Toggle("Include app name and enable window details", isOn: $prefs.includeContext)
+                Toggle("Read browser URL when available", isOn: $prefs.includeURL)
                     .disabled(!prefs.includeContext)
+                Toggle("Copy window titles and URLs in quick captures", isOn: $prefs.quickWindowDetails)
+                    .disabled(!prefs.includeContext)
+                Text("Websites can set titles and URLs. For captures with a note, review and include them in Capture details.")
+                    .font(.caption).foregroundStyle(.secondary)
             }
             Section("Permissions") {
                 permission("Screen Recording", detail: "Needed to capture the selected area.", granted: screenAccess) {
@@ -278,6 +284,9 @@ struct EditorView: View {
             ViewThatFits(in: .vertical) {
                 detailFields
                 ScrollView { detailFields }
+            }
+            if capture.context.window != nil || capture.context.url != nil {
+                Toggle("Include window title and URL in prompt", isOn: $draft.includeWindowDetails)
             }
             Divider()
             Button {
