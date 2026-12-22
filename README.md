@@ -63,7 +63,7 @@ Keep consecutive views overlapping by more than half their height. If CodeShot l
 
 - **Screen Recording** lets CodeShot capture the selected display area. Some macOS versions label this **Screen & System Audio Recording**. CodeShot captures still images only.
 - **Accessibility** lets CodeShot send scroll events to the selected app and read an available browser URL. Region capture, manual scrolling, and notes work with Screen Recording alone.
-- Screenshots and notes stay on your Mac. CodeShot uses Sparkle to check GitHub Releases for updates.
+- CodeShot does not upload screenshots or notes. It saves PNGs to your chosen folder and copies prompts to the system clipboard, which may sync across devices depending on your settings. CodeShot uses Sparkle to check GitHub Releases for updates.
 
 ## Build
 
