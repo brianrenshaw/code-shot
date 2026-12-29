@@ -55,7 +55,7 @@ Take each screenshot and copy its note if you have one. A clipboard manager keep
 
 ## Scrolling captures
 
-For auto-scroll, enable **Accessibility** in CodeShot Settings before starting. Press **Control–Option–L** and select the scrollable content. Scroll down slowly inside the selection, or click **Auto-scroll** to move the pointer into the selection and scroll it automatically. **Pause** returns you to manual scrolling. Click **Finish** or press **Command–Return** to save. You can also press your assigned scrolling capture shortcut again. **Cancel** discards the in-progress capture.
+For auto-scroll, enable **Accessibility** in CodeShot Settings before starting. Press **Control–Option–L** and select the scrollable content. Scroll down slowly inside the selection, or click the **play** button in the middle of the capture bar to move the pointer into the selection and scroll it automatically. Click **pause** to return to manual scrolling. Click **Finish**, press **Command–Return**, or press the scrolling shortcut again to save. Command–Return finishes the capture from any app while a scrolling capture is open. **Cancel** discards the in-progress capture.
 
 Keep consecutive views overlapping by more than half their height. If CodeShot loses the overlap, scroll back up slowly until the height indicator starts growing again. For best results, select a single vertical scrolling pane and leave out fixed sidebars, video, or large animated elements. At the bottom, auto-scroll pauses when movement stops. Captures stop growing at 24 megapixels or 30,000 pixels high.
 
