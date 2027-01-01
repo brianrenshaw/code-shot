@@ -5,6 +5,7 @@ final class CaptureNote: ObservableObject {
     let capture: SavedCapture
     let returnApp: NSRunningApplication?
     @Published var text = ""
+    @Published var includeWindowDetails = false
 
     init(_ capture: SavedCapture, returnApp: NSRunningApplication? = nil) {
         self.capture = capture
@@ -39,7 +40,7 @@ final class CaptureNotes {
     @discardableResult
     func copy(_ note: CaptureNote, to board: NSPasteboard) throws -> Bool {
         guard current === note else { return false }
-        let prompt = note.capture.prompt(note: note.text)
+        let prompt = note.capture.prompt(note: note.text, includeWindowDetails: note.includeWindowDetails)
         board.clearContents()
         guard board.setString(prompt, forType: .string) else {
             throw CaptureError("Your note is still open. Try copying again.")

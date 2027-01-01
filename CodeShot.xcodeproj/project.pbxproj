@@ -27,6 +27,7 @@
 		D5D228FD8C67D00888280BBC /* CaptureNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0261185EB6831B54ABCB501C /* CaptureNote.swift */; };
 		D8F211895F596A92BC60DDC8 /* ScrollStitcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A9C3956E18D8B99714D6599 /* ScrollStitcher.swift */; };
 		F77D39D4AAE6BA864567852E /* CaptureNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0261185EB6831B54ABCB501C /* CaptureNote.swift */; };
+		FF639EFCCDC885B9CC453D17 /* CaptureSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = C35E8A2DDF0E360E617DF57B /* CaptureSource.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -228,6 +229,7 @@
 				7DA783AFD98C13A56CF3B28D /* CaptureModel.swift in Sources */,
 				D5D228FD8C67D00888280BBC /* CaptureNote.swift in Sources */,
 				4D5D63814551D477D5C2D972 /* CaptureNoteTests.swift in Sources */,
+				FF639EFCCDC885B9CC453D17 /* CaptureSource.swift in Sources */,
 				32E4A05AC690201283693BD3 /* CaptureTests.swift in Sources */,
 				2DB0E16A4BFD7071982B87D0 /* ScrollStitcher.swift in Sources */,
 				09BF1CFFCF4198EC1300DB6C /* Shortcuts.swift in Sources */,
